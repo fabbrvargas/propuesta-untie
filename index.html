@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Untie Performance × Splash Labs</title>
+<meta name="description" content="Una propuesta de contenido mensual para que la gente vea, entienda y confíe en lo que hace Untie.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#08090B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Untie Performance × Splash Labs">
+<meta property="og:description" content="Su software ya rinde al máximo. Su contenido todavía no. Una propuesta hecha para Untie.">
+<meta property="og:image" content="https://fabbrvargas.github.io/propuesta-untie/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* ── Para ajustar a la marca de Untie: cambiar solo --acento (y --acento-tinta, el texto sobre el acento) ── */
+  :root{
+    --acento:#C6FF3D;
+    --acento-tinta:#0A0D02;
+    --fondo:#08090B;
+    --fondo-2:#0F1114;
+    --fondo-3:#16191E;
+    --linea:rgba(255,255,255,.09);
+    --linea-2:rgba(255,255,255,.16);
+    --tx:#F2F3F0;
+    --tx-2:#A9ADB3;
+    --tx-3:#6D727A;
+    --antes:#FF5A4D;
+    --display:"Archivo",system-ui,sans-serif;
+    --texto:"Inter Tight",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+    --pad:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--fondo);color:var(--tx);
+    font-family:var(--texto);font-size:17px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+    padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  }
+  img,video{display:block;max-width:100%}
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 var(--pad)}
+  section{padding:72px 0;border-top:1px solid var(--linea)}
+
+  h1,h2,h3{font-family:var(--display);font-stretch:112%;font-weight:800;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+  h1{font-size:clamp(36px,10.2vw,92px);line-height:.95;letter-spacing:-.04em}
+  h1 em{font-style:normal;color:var(--tx-3)}
+  h2{font-size:clamp(31px,8vw,60px)}
+  h3{font-size:21px;line-height:1.12;letter-spacing:-.02em}
+  p{color:var(--tx-2);text-wrap:pretty}
+  p strong{color:var(--tx);font-weight:500}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--tx-3);display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;background:var(--acento);border-radius:1px;flex:none}
+  .intro{margin-top:16px;max-width:54ch;font-size:18px}
+
+  /* ── Botones ── */
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    min-height:58px;padding:0 26px;border-radius:14px;
+    background:var(--acento);color:var(--acento-tinta);
+    font-weight:600;font-size:17px;text-decoration:none;letter-spacing:-.01em;
+    transition:transform .15s,filter .15s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn:hover{filter:brightness(1.07)}
+  .btn svg{width:21px;height:21px;flex:none}
+  :focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+
+  /* ── Barra superior ── */
+  .top{padding:18px 0}
+  .top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .par{font-family:var(--display);font-stretch:105%;font-weight:800;font-size:clamp(12.5px,3.7vw,15px);letter-spacing:-.02em;white-space:nowrap}
+  .par i{font-style:normal;color:var(--acento);margin:0 .35em;font-weight:500}
+  @media (max-width:520px){.top small{display:none}}
+  .top small{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3);white-space:nowrap}
+
+  /* ── Hero ── */
+  .hero{border-top:0;padding:18px 0 64px}
+  .hero-sub{margin:18px 0 22px;font-size:18px;line-height:1.45;max-width:38ch}
+  .recon{
+    margin-top:18px;font-size:14.5px;line-height:1.45;color:var(--tx-3);
+    padding-left:14px;border-left:2px solid var(--linea-2);max-width:40ch;
+  }
+
+  /* ── Tira de video del hero ── */
+  .tira{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 22px;text-decoration:none}
+  .tira figure{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--fondo-3);border:1px solid var(--linea)}
+  .tira video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+  /* ── Diagnóstico ── */
+  .tarjetas{display:grid;gap:12px;margin-top:36px}
+  .tarjeta{background:var(--fondo-2);border:1px solid var(--linea);border-radius:18px;padding:24px 22px}
+  .tarjeta .n{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--acento);letter-spacing:.08em;margin-bottom:16px;display:block}
+  .tarjeta h3{margin-bottom:10px}
+  .tarjeta p{font-size:16px}
+
+  /* ── Pilares ── */
+  .pilares{margin-top:30px;list-style:none}
+  .pilares li{display:grid;grid-template-columns:48px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--linea);align-items:start}
+  .pilares li:last-child{border-bottom:1px solid var(--linea)}
+  .ico{width:48px;height:48px;border-radius:12px;background:var(--fondo-3);display:grid;place-items:center;color:var(--acento)}
+  .ico svg{width:23px;height:23px}
+  .pilares h3{font-size:19px;margin:3px 0 6px}
+  .pilares p{font-size:16px}
+
+  /* ── Trabajo ── */
+  .bloque{margin-top:44px}
+  .bloque[hidden]{display:none}
+  .etq{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acento);margin-bottom:12px}
+  .bloque h3{font-size:clamp(25px,6.4vw,36px);letter-spacing:-.03em;margin-bottom:12px}
+  .bloque>p{max-width:56ch;font-size:16.5px}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+  .kpis div{border-top:1px solid var(--linea-2);padding-top:12px}
+  .kpis b{display:block;font-family:var(--mono);font-weight:700;font-size:26px;letter-spacing:-.04em;color:var(--tx)}
+  .kpis span{font-size:13.5px;line-height:1.35;color:var(--tx-3);display:block;margin-top:4px}
+  .carril{
+    display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+    margin:24px calc(var(--pad) * -1) 0;padding:0 var(--pad) 6px;scroll-padding:0 var(--pad);
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .carril::-webkit-scrollbar{display:none}
+  .pieza{flex:0 0 72%;max-width:300px;scroll-snap-align:start}
+  .marco{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--fondo-3);border:1px solid var(--linea)}
+  .marco.h{aspect-ratio:16/9}
+  .ancha{margin-top:18px;max-width:640px}
+  .ancha b{display:block;margin-top:12px;font-weight:600;font-size:15.5px;color:var(--tx)}
+  .ancha small{display:block;margin-top:3px;font-size:13.5px;color:var(--tx-3)}
+  .bloque>p.nota-wl{margin-top:18px;font-size:13.5px;line-height:1.45;color:var(--tx-3);max-width:60ch}
+  .marco img,.marco video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .marco button{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
+  .marco button span{width:66px;height:66px;border-radius:50%;background:var(--acento);color:var(--acento-tinta);display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+  .marco button svg{width:24px;height:24px;margin-left:3px}
+  .pieza b{display:block;margin-top:12px;font-weight:600;font-size:15.5px;line-height:1.25;color:var(--tx)}
+  .pieza small{display:block;margin-top:3px;font-size:13.5px;line-height:1.35;color:var(--tx-3)}
+  .desliza{margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3)}
+
+  /* ── Proceso ── */
+  .pasos{list-style:none;margin-top:34px;position:relative}
+  .pasos::before{content:"";position:absolute;left:17px;top:18px;bottom:18px;width:1px;background:var(--linea-2)}
+  .pasos li{position:relative;padding:0 0 26px 56px}
+  .pasos li:last-child{padding-bottom:0}
+  .pasos .num{position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--fondo);border:1px solid var(--linea-2);display:grid;place-items:center;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--acento)}
+  .pasos h3{font-size:19px;padding-top:7px;margin-bottom:6px}
+  .pasos p{font-size:16px}
+
+  /* ── Propuesta ── */
+  .propuesta{background:var(--fondo-2)}
+  .caja{margin-top:32px;border:1px solid var(--linea-2);border-radius:20px;overflow:hidden;background:var(--fondo)}
+  .caja>div{padding:22px}
+  .caja>div+div{border-top:1px solid var(--linea)}
+  .caja h3{font-size:17px;margin-bottom:14px}
+  .caja ul{list-style:none;display:grid;gap:11px}
+  .caja li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:16px;line-height:1.4;color:var(--tx)}
+  .caja li svg{width:18px;height:18px;color:var(--acento);margin-top:3px}
+  .caja .def{font-size:16px}
+  .cierre{margin-top:28px}
+  .cierre p{margin-top:14px;font-size:14px;color:var(--tx-3);text-align:center}
+
+  footer{padding:28px 0;border-top:1px solid var(--linea);font-size:13px;color:var(--tx-3)}
+
+  /* ── Barra fija ── */
+  .fija{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,transparent,rgba(8,9,11,.94) 34%);
+    transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  }
+  .fija.ver{transform:none}
+  .fija .btn{max-width:520px;margin:0 auto;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+
+  /* ── Aparición ── */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+  .rv.on{opacity:1;transform:none}
+
+  /* ── Pantallas grandes ── */
+  @media (min-width:760px){
+    :root{--pad:36px}
+    body{font-size:18px}
+    section{padding:112px 0}
+    .hero{padding:48px 0 96px}
+    h1{font-size:clamp(46px,5.4vw,70px)}
+    .hero .wrap{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;row-gap:0;align-items:center}
+    .hero .btn{display:inline-flex}
+    .hero-a{grid-column:1;grid-row:1}
+    .hero-b{grid-column:1;grid-row:2}
+    .hero .tira{grid-column:2}
+    .hero .tira{grid-row:1 / span 2;margin:0;gap:12px;align-self:center}
+    .hero .tira figure{border-radius:18px;aspect-ratio:9/16}
+    .tarjetas{grid-template-columns:repeat(3,1fr);gap:16px}
+    .pilares{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+    .pilares li:nth-last-child(2){border-bottom:1px solid var(--linea)}
+    .kpis{grid-template-columns:repeat(3,1fr);max-width:640px}
+    .carril{margin:28px 0 0;padding:0;overflow:visible;gap:18px}
+    .pieza{flex:1;max-width:240px}
+    .desliza{display:none}
+    .pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+    .pasos::before{left:18px;right:18px;top:18px;bottom:auto;width:auto;height:1px}
+    .pasos li{padding:52px 0 0}
+    .caja{display:grid;grid-template-columns:1.2fr .8fr}
+    .caja>div+div{border-top:0;border-left:1px solid var(--linea)}
+    .cierre .btn{max-width:420px;margin:0 auto}
+    .fija .btn{max-width:360px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .rv{opacity:1;transform:none;transition:none}
+    .fija{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="par">Untie Performance<i>×</i>Splash Labs</div>
+    <small>Propuesta · 2026</small>
+  </div>
+</header>
+
+<main>
+
+<!-- ═════════ 1 · HERO ═════════ -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-a">
+      <div class="eyebrow">Propuesta de contenido en video</div>
+      <h1>Su software ya rinde al máximo. <em>Su contenido todavía no.</em></h1>
+      <p class="hero-sub">Les hacemos el contenido en video de Untie, cada mes: <strong>guiones, edición, motion y ads</strong>, para que la gente vea, entienda y confíe en lo que hacen.</p>
+    </div>
+    <a class="tira" href="#trabajo" aria-label="Ver el trabajo que ya hicimos">
+      <figure><video autoplay muted loop playsinline preload="metadata" poster="img/lian-1.jpg" src="videos/h-lian.mp4"></video></figure>
+      <figure><video autoplay muted loop playsinline preload="metadata" poster="img/h-ui-1.jpg" src="videos/h-ui.mp4"></video></figure>
+    </a>
+    <div class="hero-b">
+      <a class="btn wa" id="cta-hero" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.44L3 20.5l1.6-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg>
+        Hablemos por WhatsApp
+      </a>
+      <p class="recon">A inicios de 2025 fui cliente de Untie: optimizaron mi equipo y edité algunos de sus videos para TikTok. Hoy vuelvo con un equipo completo. <span style="white-space:nowrap">— Fabb, Splash Labs</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 2 · DIAGNÓSTICO ═════════ -->
+<section id="diagnostico">
+  <div class="wrap">
+    <div class="eyebrow rv">Diagnóstico</div>
+    <h2 class="rv">Por qué ahora y por qué en video.</h2>
+    <div class="tarjetas">
+      <article class="tarjeta rv">
+        <span class="n">01</span>
+        <h3>El rendimiento no se ve.</h3>
+        <p>Optimizar una PC es intangible. Si no se demuestra en video, con el antes y el después, los FPS y la latencia en pantalla, el cliente no percibe el valor y termina comparando por precio.</p>
+      </article>
+      <article class="tarjeta rv">
+        <span class="n">02</span>
+        <h3>La confianza la genera una cara.</h3>
+        <p>La gente les compra a personas. El fundador en cámara explicando, probando y mostrando el detrás de escena vale más que cualquier anuncio genérico.</p>
+      </article>
+      <article class="tarjeta rv">
+        <span class="n">03</span>
+        <h3>Están en un momento de lanzamiento.</h3>
+        <p>Untie anunció una nueva etapa con IA para gaming y abrió una convocatoria de testers. Un lanzamiento sin contenido que lo acompañe se pierde en el feed.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 3 · MES A MES ═════════ -->
+<section id="servicio">
+  <div class="wrap">
+    <div class="eyebrow rv">El servicio</div>
+    <h2 class="rv">Qué haríamos mes a mes.</h2>
+    <p class="intro rv">Ustedes salen en cámara. Nosotros ponemos <strong>la estrategia, los guiones, la dirección, la edición, el motion, los ads y la distribución.</strong></p>
+    <ul class="pilares">
+      <li class="rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+        <div><h3>Fundador en cámara</h3><p>Videos cortos con guion: opiniones, mitos del rendimiento y la construcción en público del producto de IA.</p></div>
+      </li>
+      <li class="rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <div><h3>Pruebas reales</h3><p>Benchmarks y antes/después con las métricas en pantalla, para que el resultado se entienda en segundos.</p></div>
+      </li>
+      <li class="rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h5M7 12.5h8"/></svg></div>
+        <div><h3>Producto en video</h3><p>La aplicación explicada con animaciones de interfaz. Ideal para acompañar el lanzamiento.</p></div>
+      </li>
+      <li class="rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg></div>
+        <div><h3>Ads de alto nivel</h3><p>Piezas pensadas desde el guion para pauta, no publicaciones orgánicas recicladas.</p></div>
+      </li>
+      <li class="rv">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="5" r="2.2"/><circle cx="19" cy="12" r="2.2"/><circle cx="19" cy="19" r="2.2"/><path d="M7.2 12h9.6M7 11l10-5M7 13l10 5"/></svg></div>
+        <div><h3>Distribución</h3><p>De cada pieza larga salen cortes para X, TikTok, Reels y Shorts.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═════════ 4 · TRABAJO ═════════ -->
+<section id="trabajo">
+  <div class="wrap">
+    <div class="eyebrow rv">Trabajo que ya hicimos</div>
+    <h2 class="rv">No es teoría. Ya lo hacemos.</h2>
+
+    <!-- Lian -->
+    <div class="bloque rv">
+      <div class="etq">Así convertimos contenido en clientes</div>
+      <h3>Un sistema de contenido que vende.</h3>
+      <p>Para LianTech producimos videos sobre <strong>ángulos probados</strong>: cambia el problema que se toca en los primeros segundos, medimos cuál trae clientes y producimos más de los que ganan. Cada video está conectado a automatizaciones de venta por mensaje directo.</p>
+      <div class="kpis">
+        <div><b>$5–6K</b><span>en ventas al mes generadas con contenido</span></div>
+        <div><b>1.634</b><span>seguidores: no hace falta ser famoso para vender</span></div>
+      </div>
+      <div class="carril">
+        <div class="pieza"><div class="marco" data-src="videos/lian-1.mp4"><img src="img/lian-1.jpg" alt="" loading="lazy" width="405" height="720"><button type="button" aria-label="Reproducir: video sobre eliminaciones en Warzone"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span></button></div><b>“Si en Warzone te eliminan…”</b><small>Abre con la frustración que el cliente ya siente.</small></div>
+        <div class="pieza"><div class="marco" data-src="videos/lian-2.mp4"><img src="img/lian-2.jpg" alt="" loading="lazy" width="405" height="720"><button type="button" aria-label="Reproducir: video que abre con una pregunta"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span></button></div><b>“¿Sabes la diferencia…?”</b><small>Una pregunta como gancho para explicar un problema técnico.</small></div>
+        <div class="pieza"><div class="marco" data-src="videos/lian-3.mp4"><img src="img/lian-3.jpg" alt="" loading="lazy" width="405" height="720"><button type="button" aria-label="Reproducir: video sobre input lag"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span></button></div><b>Input lag</b><small>Le pone nombre a lo que el jugador siente y no sabe explicar.</small></div>
+        <div class="pieza"><div class="marco" data-src="videos/lian-ui.mp4"><img src="img/lian-ui-12.jpg" alt="" loading="lazy" width="405" height="720"><button type="button" aria-label="Reproducir: Interfaz animada"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span></button></div><b>Interfaz animada</b><small>El producto explicado con motion de interfaz.</small></div>
+      </div>
+      <div class="desliza">Deslice para ver más →</div>
+    </div>
+
+    <!-- Hedgehog Brand -->
+    <div class="bloque rv" id="ads">
+      <div class="etq">Ads de marca</div>
+      <h3>Anuncios simples, hechos para pauta.</h3>
+      <p>Para Hedgehog Brand grabamos y editamos anuncios directos: <strong>una persona, un producto y un solo mensaje por video.</strong> Es el formato que usaríamos con el fundador de Untie en cámara.</p>
+      <div class="carril">
+        <div class="pieza"><div class="marco" data-src="videos/hgb-1.mp4"><img src="img/hgb-1-10.jpg" alt="" loading="lazy" width="405" height="720"><button type="button" aria-label="Reproducir: Hedgehog Brand · Reel 1"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span></button></div><b>Hedgehog Brand · Reel 1</b><small>Anuncio de producto para pauta.</small></div>
+        <div class="pieza"><div class="marco" data-src="videos/hgb-2.mp4"><img src="img/hgb-2-20.jpg" alt="" loading="lazy" width="405" height="720"><button type="button" aria-label="Reproducir: Hedgehog Brand · Reel 2"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span></button></div><b>Hedgehog Brand · Reel 2</b><small>Anuncio de producto para pauta.</small></div>
+      </div>
+      <div class="desliza">Deslice para ver más →</div>
+    </div>
+
+    <!-- Piezas de marca -->
+    <div class="bloque rv" id="marca">
+      <div class="etq">Así se ve una marca de otro nivel</div>
+      <h3>Piezas de marca.</h3>
+      <p>Producción, animación y motion graphics para marcas grandes. <strong>El mismo nivel de acabado</strong> que tendría el contenido de Untie.</p>
+      <div class="carril">
+        <div class="pieza"><div class="marco" data-src="videos/wl-schweppes.mp4"><img src="img/wl-schweppes.jpg" alt="" loading="lazy" width="404" height="720"><button type="button" aria-label="Reproducir: Coca-Cola · Schweppes"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span></button></div><b>Coca-Cola · Schweppes</b><small>Receta con producto.</small></div>
+        <div class="pieza"><div class="marco" data-src="videos/wl-cyrano.mp4"><img src="img/wl-cyrano.jpg" alt="" loading="lazy" width="404" height="720"><button type="button" aria-label="Reproducir: Cyrano"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span></button></div><b>Cyrano</b><small>El sabor de Quito · animación.</small></div>
+        <div class="pieza"><div class="marco" data-src="videos/wl-sanpatricio.mp4"><img src="img/wl-sanpatricio.jpg" alt="" loading="lazy" width="404" height="720"><button type="button" aria-label="Reproducir: San Patricio"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span></button></div><b>San Patricio</b><small>Avance de obra.</small></div>
+      </div>
+      <div class="desliza">Deslice para ver más →</div>
+      <div class="ancha"><div class="marco h" data-src="videos/wl-krispykreme.mp4"><img src="img/wl-krispykreme.jpg" alt="" loading="lazy" width="720" height="404"><button type="button" aria-label="Reproducir: Krispy Kreme"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4l14 8-14 8z"/></svg></span></button></div><b>Krispy Kreme</b><small>Valores de marca en motion graphics.</small></div>
+      <p class="nota-wl">Parte de este trabajo se hizo en marca blanca, junto a agencias y productoras que lo entregaron con su nombre. La producción de cada pieza fue de nuestro equipo.</p>
+    </div>
+
+    <!-- FISA · OCULTO hasta tener el video y el permiso -->
+    <div class="bloque rv" id="fisa" hidden>
+      <div class="etq">Lo que estamos construyendo ahora</div>
+      <h3>Proyecto en curso.</h3>
+      <p>Un adelanto de la producción en la que trabajamos en este momento.</p>
+      <div class="carril"><!-- pieza --></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 5 · PROCESO ═════════ -->
+<section id="proceso">
+  <div class="wrap">
+    <div class="eyebrow rv">Cómo trabajamos</div>
+    <h2 class="rv">Ustedes graban. Del resto nos encargamos nosotros.</h2>
+    <ol class="pasos">
+      <li class="rv"><span class="num">1</span><h3>Estrategia y ángulos</h3><p>Definimos qué se dice este mes y a quién.</p></li>
+      <li class="rv"><span class="num">2</span><h3>Guiones y guía de grabación</h3><p>Graban desde su setup. Dirigimos a distancia con indicaciones claras de encuadre, luz y audio.</p></li>
+      <li class="rv"><span class="num">3</span><h3>Edición, motion y ads</h3><p>Convertimos el material en piezas terminadas, listas para publicar y pautar.</p></li>
+      <li class="rv"><span class="num">4</span><h3>Publicación y métricas</h3><p>Publicamos, revisamos los números y ajustamos el mes siguiente.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═════════ 6 · PROPUESTA ═════════ -->
+<section class="propuesta" id="propuesta">
+  <div class="wrap">
+    <div class="eyebrow rv">La propuesta</div>
+    <h2 class="rv">Un piloto de 30 días.</h2>
+    <p class="intro rv">Para probar el sistema con contenido real de Untie antes de cualquier compromiso mensual.</p>
+    <div class="caja rv">
+      <div>
+        <h3>Qué cubre el piloto</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Estrategia y ángulos del mes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Guiones y dirección remota de grabación</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Edición, motion de interfaz y piezas para pauta</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cortes para X, TikTok, Reels y Shorts</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Revisión de resultados al cierre</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Alcance e inversión</h3>
+        <p class="def">Los definimos juntos en una llamada corta, según lo que Untie quiera priorizar: el lanzamiento, el valor de la marca o conseguir más clientes.</p>
+      </div>
+    </div>
+    <div class="cierre rv">
+      <a class="btn wa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.44L3 20.5l1.6-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg>
+        Agendar una llamada
+      </a>
+      <p>Por WhatsApp. Respondo personalmente. — Fabb</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Splash Labs · Producción y distribución de contenido digital · Propuesta preparada para Untie Performance</div>
+</footer>
+
+<div class="fija" id="fija">
+  <a class="btn wa" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.44L3 20.5l1.6-5.1A8.5 8.5 0 1 1 21 11.5z"/></svg>
+    Hablemos por WhatsApp
+  </a>
+</div>
+
+<script>
+(function(){
+  /* ── WhatsApp ── */
+  var NUMERO = '593984712418';
+  var MENSAJE = 'Hola Fabb, vi la propuesta para Untie Performance. Agendemos una llamada.';
+  var url = 'https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(MENSAJE);
+  document.querySelectorAll('a.wa').forEach(function(a){ a.href = url; });
+
+  var quieto = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* ── Bucles del hero: se pausan fuera de pantalla ── */
+  var bucles = document.querySelectorAll('.tira video');
+  if(quieto) bucles.forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); });
+  else if('IntersectionObserver' in window){
+    var ob = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ var p = e.target.play(); if(p && p.catch) p.catch(function(){}); } else e.target.pause(); });
+    });
+    bucles.forEach(function(v){ ob.observe(v); });
+  }
+
+  /* ── Videos: cargan solo al tocarlos ── */
+  var marcos = document.querySelectorAll('.marco[data-src]');
+  marcos.forEach(function(m){
+    m.querySelector('button').addEventListener('click', function(){
+      document.querySelectorAll('.marco video').forEach(function(v){ v.pause(); });
+      var v = document.createElement('video');
+      v.src = m.dataset.src; v.controls = true; v.playsInline = true;
+      v.setAttribute('playsinline', ''); v.poster = m.querySelector('img').src;
+      m.querySelector('button').remove();
+      m.appendChild(v);
+      v.addEventListener('play', function(){
+        document.querySelectorAll('.marco video').forEach(function(o){ if(o !== v) o.pause(); });
+      });
+      v.play().catch(function(){});
+    });
+  });
+
+  /* ── Aparición y barra fija ── */
+  var rv = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !quieto){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+  } else rv.forEach(function(el){ el.classList.add('on'); });
+
+  var fija = document.getElementById('fija'), heroCta = document.getElementById('cta-hero'), cierre = document.querySelector('.cierre .btn');
+  function barra(){
+    var pasoHero = heroCta.getBoundingClientRect().bottom < 0;
+    var enCierre = cierre.getBoundingClientRect().top < window.innerHeight;
+    fija.classList.toggle('ver', pasoHero && !enCierre);
+  }
+  window.addEventListener('scroll', barra, {passive:true});
+  barra();
+})();
+</script>
+</body>
+</html>
